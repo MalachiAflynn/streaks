@@ -7,101 +7,147 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Streaks">
-<meta name="theme-color" content="#F6F5F1">
+<meta name="theme-color" content="#F3F0E9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Streaks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F5F1;--ink:#16181D;--muted:#5E636B;--card:#FFFFFF;--l0:#E7E5DF;--l1:#BFD7F5;--l2:#74A9E8;--l3:#2F6FD0;--l4:#1B4A96;--cell:12px;--gap:3px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif}
-body{padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 24px);min-height:100vh;-webkit-user-select:none;user-select:none}
-main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.5px}
-.sub{font-size:14px;color:var(--muted);margin-top:2px}
-button{font-family:inherit;cursor:pointer}
-.icon-btn{width:44px;height:44px;flex:none;border-radius:12px;border:0;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center}
-.card{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(22,24,29,.06)}
-.row{display:flex;align-items:center;gap:10px}
-.name{flex:1;min-width:0;background:none;border:0;padding:4px 0;text-align:left;color:inherit;min-height:44px}
-.name b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.name span{font-size:13px;color:var(--muted)}
-.check{height:44px;padding:0 16px;border-radius:22px;border:0;font-size:14px;font-weight:500;min-width:92px;background:var(--ink);color:#fff;transition:transform .08s}
-.check:active{transform:scale(.96)}
-.check.on{background:var(--l3)}
-.grid{display:grid;grid-template-rows:repeat(7,var(--cell));grid-auto-flow:column;grid-auto-columns:var(--cell);gap:var(--gap)}
-.c{width:var(--cell);height:var(--cell);border-radius:3px;background:var(--l0)}
+/* Light gothic, after the untitled portfolio: parchment, ink, one blue accent,
+   hairline double rules, small caps. */
+:root{
+  --parchment:#F3F0E9;--vellum:#FAF8F3;--rule:#CFC7B8;--rule-soft:#E4DED2;
+  --ink:#171419;--dim:#6D6572;--blue:#1F4E9C;--blue-deep:#143670;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:'EB Garamond',Georgia,serif;
+  --black:'Pirata One',ui-serif,serif;
+  --cell:11px;--gap:3px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--parchment)}
+body{
+  background:var(--parchment);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  background-image:radial-gradient(120% 50% at 50% 0%,rgba(255,255,255,.7),transparent 60%);
+  background-repeat:no-repeat;
+  padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 28px);
+  min-height:100vh;-webkit-user-select:none;user-select:none;
+}
+main{max-width:480px;margin:0 auto}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.label{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+
+/* header */
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:16px;
+  border-bottom:1px solid var(--rule);box-shadow:0 3px 0 -2px var(--rule-soft)}
+h1{font-family:var(--black);font-weight:400;font-size:46px;line-height:1;letter-spacing:.01em;margin-top:6px}
+h1 .l{color:var(--blue)}
+.sub{font-style:italic;color:var(--dim);font-size:16px;margin-top:4px}
+.add{width:44px;height:44px;flex:none;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.add:active{background:var(--ink);color:var(--parchment)}
+
+/* one habit */
+.habit{padding:22px 0 20px;border-bottom:1px solid var(--rule)}
+.top{display:flex;align-items:flex-start;gap:12px}
+.name{flex:1;min-width:0;text-align:left;min-height:44px}
+.name h2{font-family:var(--display);font-weight:500;font-size:27px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name .label{display:block;margin-top:5px}
+.name .label b{color:var(--blue);font-weight:500}
+.keep{flex:none;height:44px;min-width:104px;padding:0 14px;border:1px solid var(--ink);
+  font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;transition:background .15s,color .15s,border-color .15s}
+.keep:active{transform:scale(.97)}
+.keep.on{background:var(--blue);border-color:var(--blue);color:#F7F3EE}
+
+/* contribution graph, GitHub style: months on top, M/W/F down the side */
+.graph{display:grid;grid-template-columns:auto max-content;grid-template-areas:". months" "wd cells";column-gap:6px;row-gap:5px;margin-top:16px}
+.months{grid-area:months;display:grid;grid-template-columns:repeat(var(--weeks),var(--cell));column-gap:var(--gap);height:13px}
+.months span{grid-row:1;font-size:11px;line-height:13px;color:var(--dim);white-space:nowrap}
+.wd{grid-area:wd;display:grid;grid-template-rows:repeat(7,var(--cell));row-gap:var(--gap);font-size:10px;line-height:var(--cell);color:var(--dim)}
+.cells{grid-area:cells;display:grid;grid-template-rows:repeat(7,var(--cell));grid-auto-flow:column;grid-auto-columns:var(--cell);gap:var(--gap)}
+.c{width:var(--cell);height:var(--cell);border-radius:2px;background:var(--rule-soft)}
 .c.f{background:transparent}
+.c.on{background:var(--blue)}
 .c.t{box-shadow:0 0 0 1.5px var(--ink)}
-.lv1{background:var(--l1)}.lv2{background:var(--l2)}.lv3{background:var(--l3)}.lv4{background:var(--l4)}
-.legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:12px;color:var(--muted)}
-.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.empty{text-align:center;padding:40px 20px;color:var(--muted)}
-.empty button{margin-top:14px}
-.foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
-.link{background:none;border:0;color:var(--l3);font-size:13px;padding:10px 0;min-height:44px}
-dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,420px);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(22,24,29,.45)}
-dialog h2{margin:0 0 12px;font-size:20px}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-input,textarea{width:100%;font:16px 'Space Grotesk',system-ui,sans-serif;padding:12px;border:1.5px solid var(--l0);border-radius:12px;background:var(--bg);color:var(--ink);-webkit-user-select:text;user-select:text}
-input:focus,textarea:focus{outline:none;border-color:var(--l3)}
-textarea{height:160px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
-.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.btn{flex:1;height:44px;border-radius:12px;border:0;font-size:15px;font-weight:500;background:var(--l0);color:var(--ink);padding:0 14px}
-.btn.primary{background:var(--l3);color:#fff}
-.btn.danger{background:#FBE3E1;color:#A3271B}
-.hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.4}
+
+/* empty: one tall window */
+.empty{text-align:center;padding:34px 0 26px}
+.empty svg{width:150px;height:auto;display:block;margin:0 auto 22px}
+.empty svg path,.empty svg line{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.empty svg .thin{stroke:rgba(23,20,25,.35)}
+.empty p{font-family:var(--display);font-style:italic;font-size:22px;color:var(--dim);margin-bottom:18px}
+
+/* buttons */
+.btn{height:44px;padding:0 18px;border:1px solid var(--ink);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;transition:background .15s,color .15s}
+.btn:active{background:var(--ink);color:var(--parchment)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#F7F3EE}
+.btn.p:active{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn.danger{border-color:#8A2A22;color:#8A2A22}
+
+/* footer */
+.fleuron{display:flex;align-items:center;gap:14px;margin:26px 0 8px;color:var(--blue);font-size:12px;letter-spacing:.5em}
+.fleuron::before,.fleuron::after{content:"";flex:1;height:1px;background:var(--rule)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.foot em{color:var(--dim);font-size:15px}
+.link{min-height:44px;color:var(--blue)}
+
+/* dialogs */
+dialog{border:1px solid var(--rule);border-radius:0;padding:22px 20px 20px;width:min(92vw,420px);background:var(--vellum);color:var(--ink);margin:auto}
+dialog::backdrop{background:rgba(23,20,25,.42)}
+dialog h2{font-family:var(--display);font-weight:500;font-size:28px;line-height:1.1;padding-bottom:12px;margin-bottom:16px;
+  border-bottom:1px solid var(--rule);box-shadow:0 3px 0 -2px var(--rule-soft)}
+label{display:block;margin-bottom:8px}
+input,textarea{width:100%;font:17px var(--body);padding:11px 12px;border:1px solid var(--rule);border-radius:0;background:var(--parchment);color:var(--ink);-webkit-user-select:text;user-select:text;-webkit-appearance:none}
+input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea{height:150px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+.btns{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.btns .btn{flex:1}
+.hint{font-style:italic;font-size:14.5px;color:var(--dim);margin-top:14px;line-height:1.45}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div>
-<h1>Habits</h1>
-<div class="sub" id="sub"></div>
+<p class="label" id="date"></p>
+<h1><span class="l">S</span>treaks</h1>
+<p class="sub" id="sub"></p>
 </div>
-<button class="icon-btn" id="addBtn" aria-label="Add habit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="add" id="addBtn" aria-label="Add habit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
 </header>
 
-<div id="list" style="display:flex;flex-direction:column;gap:16px"></div>
+<div id="list"></div>
 
-<div class="legend" id="legend">
-<span style="margin-right:4px">less</span><i style="background:var(--l0)"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span style="margin-left:4px">more</span>
-</div>
-
+<div class="fleuron" aria-hidden="true">✦</div>
 <div class="foot">
-<span>Tap a square to fix a past day</span>
-<button class="link" id="backupBtn">Backup</button>
+<em id="hint">Tap a square to fix a past day</em>
+<button class="link label" id="backupBtn" style="color:var(--blue)">Backup</button>
 </div>
 </main>
 
 <dialog id="habitDlg">
 <h2 id="habitTitle">New habit</h2>
-<label for="habitName">Name</label>
+<label class="label" for="habitName">Name</label>
 <input id="habitName" maxlength="40" autocomplete="off" placeholder="Guitar 20 min">
 <div class="btns">
 <button class="btn danger" id="delBtn" hidden>Delete</button>
 <button class="btn" id="cancelBtn">Cancel</button>
-<button class="btn primary" id="saveBtn">Save</button>
+<button class="btn p" id="saveBtn">Save</button>
 </div>
 </dialog>
 
 <dialog id="backupDlg">
 <h2>Backup</h2>
-<label for="backupText">Your data (copy it somewhere safe, or paste a backup in to restore)</label>
+<label class="label" for="backupText">Your data</label>
 <textarea id="backupText" spellcheck="false"></textarea>
 <div class="btns">
 <button class="btn" id="copyBtn">Copy</button>
 <button class="btn" id="importBtn">Restore</button>
-<button class="btn primary" id="closeBackup">Done</button>
+<button class="btn p" id="closeBackup">Done</button>
 </div>
-<div class="hint">Your streaks live on this phone only. Copy a backup now and then so you never lose them.</div>
+<p class="hint">Your streaks live on this phone only. Copy a backup somewhere safe now and then, or paste one in and tap Restore.</p>
 </dialog>
 
 <script>
@@ -150,53 +196,69 @@ function best(h) {
 }
 
 function weeksThatFit() {
-  const inner = Math.min($('list').clientWidth || 350, 520) - 28;
-  return Math.max(10, Math.min(53, Math.floor((inner + 3) / 15)));
+  const w = Math.min($('list').clientWidth || 335, 480) - 18; // weekday labels + gap
+  return Math.max(10, Math.min(26, Math.floor((w + 3) / 14)));
 }
 
-function cells(h, weeks) {
+// GitHub-style: one column per week (Sun..Sat), months labelled where they start.
+function graph(h, weeks) {
   const t = today();
   const start = addDays(t, -t.getDay() - (weeks - 1) * 7);
-  let run = 0;
-  let d = addDays(start, -1);
-  while (h.days[keyOf(d)]) { run++; d = addDays(d, -1); }
-  let out = '';
+  const marks = [];
+  for (let w = 0; w < weeks; w++) {
+    const first = addDays(start, w * 7);
+    const prev = addDays(first, -7);
+    if (w === 0 || first.getMonth() !== prev.getMonth()) marks.push({ w, m: first.toLocaleDateString(undefined, { month: 'short' }) });
+  }
+  const months = marks
+    .filter((x, i) => !marks[i + 1] || marks[i + 1].w - x.w >= 3)
+    .map((x) => `<span style="grid-column:${x.w + 1}">${x.m}</span>`).join('');
+  let cells = '';
   for (let i = 0; i < weeks * 7; i++) {
     const day = addDays(start, i);
-    if (day > t) { out += '<div class="c f"></div>'; continue; }
+    if (day > t) { cells += '<div class="c f"></div>'; continue; }
     const k = keyOf(day);
-    const isToday = day.getTime() === t.getTime() ? ' t' : '';
-    if (h.days[k]) {
-      run++;
-      const lv = run >= 7 ? 4 : run >= 4 ? 3 : run >= 2 ? 2 : 1;
-      out += `<div class="c lv${lv}${isToday}" data-d="${k}"></div>`;
-    } else {
-      run = 0;
-      out += `<div class="c${isToday}" data-d="${k}"></div>`;
-    }
+    cells += `<div class="c${h.days[k] ? ' on' : ''}${day.getTime() === t.getTime() ? ' t' : ''}" data-d="${k}"></div>`;
   }
-  return out;
+  return `<div class="graph" style="--weeks:${weeks}">
+    <div class="months">${months}</div>
+    <div class="wd"><span></span><span>M</span><span></span><span>W</span><span></span><span>F</span><span></span></div>
+    <div class="cells">${cells}</div>
+  </div>`;
 }
+
+const EMPTY = `<div class="empty">
+  <svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0.5 140 L0.5 60 A 99 99 0 0 1 50 0.6 A 99 99 0 0 1 99.5 60 L99.5 140 Z"/>
+    <line class="thin" x1="50" y1="12" x2="50" y2="140"/>
+    <path class="thin" d="M9 140 L9 60 A 84 84 0 0 1 50 11 A 84 84 0 0 1 91 60 L91 140"/>
+  </svg>
+  <p>No habits yet.</p>
+  <button class="btn p" data-act="add">Add your first habit</button>
+</div>`;
 
 function render() {
   const weeks = weeksThatFit();
   const t = keyOf(today());
-  let alive = 0;
+  let kept = 0;
   const html = state.habits.map((h) => {
     const s = streak(h);
-    if (s > 0) alive++;
     const on = !!h.days[t];
-    return `<section class="card" data-id="${h.id}">
-      <div class="row">
-        <button class="name" data-act="edit"><b>${esc(h.name)}</b><span>${s} day streak · best ${best(h)}</span></button>
-        <button class="check${on ? ' on' : ''}" data-act="toggle" aria-pressed="${on}">${on ? 'Done' : 'Check in'}</button>
+    if (on) kept++;
+    const line = s ? `<b>${s}-day streak</b> · best ${best(h)}` : `No streak yet · best ${best(h)}`;
+    return `<section class="habit" data-id="${h.id}">
+      <div class="top">
+        <button class="name" data-act="edit"><h2>${esc(h.name)}</h2><span class="label">${line}</span></button>
+        <button class="keep${on ? ' on' : ''}" data-act="toggle" aria-pressed="${on}">${on ? 'Kept ✦' : 'Check in'}</button>
       </div>
-      <div class="grid">${cells(h, weeks)}</div>
+      ${graph(h, weeks)}
     </section>`;
   }).join('');
-  $('list').innerHTML = html || `<div class="empty">No habits yet.<br><button class="btn primary" data-act="add">Add your first habit</button></div>`;
-  $('sub').textContent = state.habits.length ? `${weeks} weeks · ${alive} going strong` : 'Build a streak, one day at a time';
-  $('legend').style.display = state.habits.length ? 'flex' : 'none';
+  $('list').innerHTML = html || EMPTY;
+  $('date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ' ·');
+  const n = state.habits.length;
+  $('sub').textContent = n ? `${kept} of ${n} kept today` : 'One day at a time';
+  $('hint').style.visibility = n ? 'visible' : 'hidden';
 }
 
 function toggleDay(h, k) {
@@ -207,7 +269,7 @@ function toggleDay(h, k) {
 
 $('list').addEventListener('click', (e) => {
   const act = e.target.closest('[data-act]');
-  const card = e.target.closest('.card');
+  const card = e.target.closest('.habit');
   const h = card ? findHabit(card.dataset.id) : null;
   if (act && act.dataset.act === 'add') return openHabit(null);
   if (!h) return;
