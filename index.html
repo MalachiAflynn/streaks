@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Streaks">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Streaks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--ink:#16181D;--muted:#5E636B;--card:#FFFFFF;--l0:#E7E5DF;--l1:#BFD7F5;--l2:#74A9E8;--l3:#2F6FD0;--l4:#1B4A96;--cell:12px;--gap:3px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 24px);min-height:100vh;-webkit-user-select:none;user-select:none}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.5px}
+.sub{font-size:14px;color:var(--muted);margin-top:2px}
+button{font-family:inherit;cursor:pointer}
+.icon-btn{width:44px;height:44px;flex:none;border-radius:12px;border:0;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(22,24,29,.06)}
+.row{display:flex;align-items:center;gap:10px}
+.name{flex:1;min-width:0;background:none;border:0;padding:4px 0;text-align:left;color:inherit;min-height:44px}
+.name b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name span{font-size:13px;color:var(--muted)}
+.check{height:44px;padding:0 16px;border-radius:22px;border:0;font-size:14px;font-weight:500;min-width:92px;background:var(--ink);color:#fff;transition:transform .08s}
+.check:active{transform:scale(.96)}
+.check.on{background:var(--l3)}
+.grid{display:grid;grid-template-rows:repeat(7,var(--cell));grid-auto-flow:column;grid-auto-columns:var(--cell);gap:var(--gap)}
+.c{width:var(--cell);height:var(--cell);border-radius:3px;background:var(--l0)}
+.c.f{background:transparent}
+.c.t{box-shadow:0 0 0 1.5px var(--ink)}
+.lv1{background:var(--l1)}.lv2{background:var(--l2)}.lv3{background:var(--l3)}.lv4{background:var(--l4)}
+.legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:12px;color:var(--muted)}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty button{margin-top:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.link{background:none;border:0;color:var(--l3);font-size:13px;padding:10px 0;min-height:44px}
+dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,420px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(22,24,29,.45)}
+dialog h2{margin:0 0 12px;font-size:20px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input,textarea{width:100%;font:16px 'Space Grotesk',system-ui,sans-serif;padding:12px;border:1.5px solid var(--l0);border-radius:12px;background:var(--bg);color:var(--ink);-webkit-user-select:text;user-select:text}
+input:focus,textarea:focus{outline:none;border-color:var(--l3)}
+textarea{height:160px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{flex:1;height:44px;border-radius:12px;border:0;font-size:15px;font-weight:500;background:var(--l0);color:var(--ink);padding:0 14px}
+.btn.primary{background:var(--l3);color:#fff}
+.btn.danger{background:#FBE3E1;color:#A3271B}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<h1>Habits</h1>
+<div class="sub" id="sub"></div>
+</div>
+<button class="icon-btn" id="addBtn" aria-label="Add habit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</header>
+
+<div id="list" style="display:flex;flex-direction:column;gap:16px"></div>
+
+<div class="legend" id="legend">
+<span style="margin-right:4px">less</span><i style="background:var(--l0)"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span style="margin-left:4px">more</span>
+</div>
+
+<div class="foot">
+<span>Tap a square to fix a past day</span>
+<button class="link" id="backupBtn">Backup</button>
+</div>
+</main>
+
+<dialog id="habitDlg">
+<h2 id="habitTitle">New habit</h2>
+<label for="habitName">Name</label>
+<input id="habitName" maxlength="40" autocomplete="off" placeholder="Guitar 20 min">
+<div class="btns">
+<button class="btn danger" id="delBtn" hidden>Delete</button>
+<button class="btn" id="cancelBtn">Cancel</button>
+<button class="btn primary" id="saveBtn">Save</button>
+</div>
+</dialog>
+
+<dialog id="backupDlg">
+<h2>Backup</h2>
+<label for="backupText">Your data (copy it somewhere safe, or paste a backup in to restore)</label>
+<textarea id="backupText" spellcheck="false"></textarea>
+<div class="btns">
+<button class="btn" id="copyBtn">Copy</button>
+<button class="btn" id="importBtn">Restore</button>
+<button class="btn primary" id="closeBackup">Done</button>
+</div>
+<div class="hint">Your streaks live on this phone only. Copy a backup now and then so you never lose them.</div>
+</dialog>
+
+<script>
+const KEY = 'streaks.v1';
+let state = load();
+let editingId = null;
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && Array.isArray(s.habits)) return s;
+  } catch (e) {}
+  return { habits: [] };
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, '0');
+const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const findHabit = (id) => state.habits.find((h) => h.id === id);
+
+function streak(h) {
+  let d = today();
+  if (!h.days[keyOf(d)]) d = addDays(d, -1);
+  let n = 0;
+  while (h.days[keyOf(d)]) { n++; d = addDays(d, -1); }
+  return n;
+}
+
+function best(h) {
+  const keys = Object.keys(h.days).filter((k) => h.days[k]).sort();
+  let b = 0, run = 0, prev = null;
+  for (const k of keys) {
+    run = prev && keyOf(addDays(prev, 1)) === k ? run + 1 : 1;
+    if (run > b) b = run;
+    const [y, m, d] = k.split('-').map(Number);
+    prev = new Date(y, m - 1, d);
+  }
+  return b;
+}
+
+function weeksThatFit() {
+  const inner = Math.min($('list').clientWidth || 350, 520) - 28;
+  return Math.max(10, Math.min(53, Math.floor((inner + 3) / 15)));
+}
+
+function cells(h, weeks) {
+  const t = today();
+  const start = addDays(t, -t.getDay() - (weeks - 1) * 7);
+  let run = 0;
+  let d = addDays(start, -1);
+  while (h.days[keyOf(d)]) { run++; d = addDays(d, -1); }
+  let out = '';
+  for (let i = 0; i < weeks * 7; i++) {
+    const day = addDays(start, i);
+    if (day > t) { out += '<div class="c f"></div>'; continue; }
+    const k = keyOf(day);
+    const isToday = day.getTime() === t.getTime() ? ' t' : '';
+    if (h.days[k]) {
+      run++;
+      const lv = run >= 7 ? 4 : run >= 4 ? 3 : run >= 2 ? 2 : 1;
+      out += `<div class="c lv${lv}${isToday}" data-d="${k}"></div>`;
+    } else {
+      run = 0;
+      out += `<div class="c${isToday}" data-d="${k}"></div>`;
+    }
+  }
+  return out;
+}
+
+function render() {
+  const weeks = weeksThatFit();
+  const t = keyOf(today());
+  let alive = 0;
+  const html = state.habits.map((h) => {
+    const s = streak(h);
+    if (s > 0) alive++;
+    const on = !!h.days[t];
+    return `<section class="card" data-id="${h.id}">
+      <div class="row">
+        <button class="name" data-act="edit"><b>${esc(h.name)}</b><span>${s} day streak · best ${best(h)}</span></button>
+        <button class="check${on ? ' on' : ''}" data-act="toggle" aria-pressed="${on}">${on ? 'Done' : 'Check in'}</button>
+      </div>
+      <div class="grid">${cells(h, weeks)}</div>
+    </section>`;
+  }).join('');
+  $('list').innerHTML = html || `<div class="empty">No habits yet.<br><button class="btn primary" data-act="add">Add your first habit</button></div>`;
+  $('sub').textContent = state.habits.length ? `${weeks} weeks · ${alive} going strong` : 'Build a streak, one day at a time';
+  $('legend').style.display = state.habits.length ? 'flex' : 'none';
+}
+
+function toggleDay(h, k) {
+  if (h.days[k]) delete h.days[k]; else h.days[k] = true;
+  save();
+  render();
+}
+
+$('list').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]');
+  const card = e.target.closest('.card');
+  const h = card ? findHabit(card.dataset.id) : null;
+  if (act && act.dataset.act === 'add') return openHabit(null);
+  if (!h) return;
+  if (act && act.dataset.act === 'toggle') return toggleDay(h, keyOf(today()));
+  if (act && act.dataset.act === 'edit') return openHabit(h);
+  const cell = e.target.closest('.c[data-d]');
+  if (cell) toggleDay(h, cell.dataset.d);
+});
+
+function openHabit(h) {
+  editingId = h ? h.id : null;
+  $('habitTitle').textContent = h ? 'Edit habit' : 'New habit';
+  $('habitName').value = h ? h.name : '';
+  $('delBtn').hidden = !h;
+  $('habitDlg').showModal();
+  setTimeout(() => $('habitName').focus(), 50);
+}
+
+$('addBtn').onclick = () => openHabit(null);
+$('cancelBtn').onclick = () => $('habitDlg').close();
+$('saveBtn').onclick = () => {
+  const name = $('habitName').value.trim();
+  if (!name) return $('habitName').focus();
+  if (editingId) findHabit(editingId).name = name;
+  else state.habits.push({ id: uid(), name, created: keyOf(today()), days: {} });
+  save(); render();
+  $('habitDlg').close();
+};
+$('habitName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('saveBtn').click(); });
+$('delBtn').onclick = () => {
+  const h = findHabit(editingId);
+  if (h && confirm(`Delete "${h.name}" and its whole history?`)) {
+    state.habits = state.habits.filter((x) => x.id !== editingId);
+    save(); render();
+    $('habitDlg').close();
+  }
+};
+
+$('backupBtn').onclick = () => {
+  $('backupText').value = JSON.stringify(state);
+  $('backupDlg').showModal();
+};
+$('closeBackup').onclick = () => $('backupDlg').close();
+$('copyBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText($('backupText').value); $('copyBtn').textContent = 'Copied'; }
+  catch (e) { $('backupText').select(); }
+  setTimeout(() => { $('copyBtn').textContent = 'Copy'; }, 1500);
+};
+$('importBtn').onclick = () => {
+  try {
+    const s = JSON.parse($('backupText').value);
+    if (!s || !Array.isArray(s.habits)) throw new Error('bad');
+    if (!confirm('Replace everything on this phone with this backup?')) return;
+    state = s; save(); render();
+    $('backupDlg').close();
+  } catch (e) { alert('That does not look like a Streaks backup.'); }
+};
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+window.addEventListener('resize', render);
+render();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
